@@ -43,9 +43,9 @@ The example sets Development explicitly; outside Development,
 supply the account through another provider, such as `CasCap__SignalCliConfig__PhoneNumber`. See the
 [library configuration reference](../../src/CasCap.Api.SignalCli/README.md#configuration) for every option.
 
-Debug uses an adjacent [CasCap.Common checkout](https://github.com/f2calv/CasCap.Common) for the new
-local-overlay helper. Release requires the next shared configuration package containing
-`AddLocalConfiguration` and an updated package pin.
+Release uses the published `CasCap.Common.Configuration` 5.3.0 package, including
+`AddLocalConfiguration`. Only Debug requires an adjacent
+[CasCap.Common checkout](https://github.com/f2calv/CasCap.Common).
 
 `TransportMode` defaults to `JsonRpc`, matching the repository's Compose service. The sample and test
 project share a User Secrets store. Stop the container with `docker compose down`; do not add

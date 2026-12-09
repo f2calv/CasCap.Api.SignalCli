@@ -28,15 +28,15 @@ single mutation attempts and caller cancellation without sending.
 
 | Category | Description |
 | --- | --- |
-| `Unit` | Self-contained tests using a stubbed `HttpMessageHandler`; no server or credentials |
 | `Integration` | Tests requiring a running signal-cli REST API instance |
+| `Live` | Integration cases requiring explicit opt-in and a dedicated account |
 | `WebSocket` | Self-contained unit tests for WebSocket/JSON-RPC logic |
 | `Creation` | Offline group/poll mutation outcomes and cancellation |
 
 Integration tests additionally use `Feature` values `General`, `Messaging`, `Registration`, `Accounts`,
 `Contacts`, `Devices`, `Groups`, `Identities`, `Attachments`, `Profile`, `Search` and `StickerPacks`.
 `Transport=Polling` marks the HTTP receive case that is incompatible with JSON-RPC server mode.
-The send-logging cases have no trait; excluding `Category=Live` includes them.
+Other credential-free cases have no category trait; excluding `Category=Live` includes them.
 
 ## Skipped Tests
 
