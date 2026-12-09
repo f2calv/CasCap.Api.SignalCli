@@ -28,15 +28,15 @@ single mutation attempts and caller cancellation without sending.
 
 | Category | Description |
 | --- | --- |
-| `Unit` | Self-contained tests using a stubbed `HttpMessageHandler`; no server or credentials |
 | `Integration` | Tests requiring a running signal-cli REST API instance |
+| `Live` | Integration cases requiring explicit opt-in and a dedicated account |
 | `WebSocket` | Self-contained unit tests for WebSocket/JSON-RPC logic |
 | `Creation` | Offline group/poll mutation outcomes and cancellation |
 
 Integration tests additionally use `Feature` values `General`, `Messaging`, `Registration`, `Accounts`,
 `Contacts`, `Devices`, `Groups`, `Identities`, `Attachments`, `Profile`, `Search` and `StickerPacks`.
 `Transport=Polling` marks the HTTP receive case that is incompatible with JSON-RPC server mode.
-The send-logging cases have no trait; excluding `Category=Integration` includes them.
+Other credential-free cases have no category trait; excluding `Category=Live` includes them.
 
 ## Skipped Tests
 
@@ -59,7 +59,7 @@ CasCap.Api.SignalCli.Tests/
 ├── GlobalUsings.cs
 ├── README.md
 ├── appsettings.json
-├── appsettings.Test.json
+├── appsettings.Tests.json
 ├── xunit.runner.json
 └── Tests/
     ├── Unit/
@@ -104,7 +104,7 @@ dotnet user-secrets --project src/CasCap.Api.SignalCli.Tests set "SignalCliTests
 The credential-free subset, matching CI:
 
 ```bash
-dotnet test --project src/CasCap.Api.SignalCli.Tests/CasCap.Api.SignalCli.Tests.csproj --filter-not-trait Category=Integration
+dotnet test --project src/CasCap.Api.SignalCli.Tests/CasCap.Api.SignalCli.Tests.csproj --filter-not-trait Category=Live
 ```
 
 Against the repository's JSON-RPC Compose service, additionally exclude the HTTP-polling-only case:
@@ -115,8 +115,9 @@ dotnet test --project src/CasCap.Api.SignalCli.Tests/CasCap.Api.SignalCli.Tests.
 
 This command includes live integration cases. They can send messages and mutate account, contact,
 group or attachment state; use only a disposable test account and review the cases first.
-Configuration uses the shared `Test`-environment chain: base settings, optional
-`appsettings.Test.json` and local overrides, User Secrets, then environment variables.
+Set `SIGNAL_CLI_RUN_LIVE_TESTS=true` to opt in; otherwise these tests skip before loading configuration.
+Configuration uses the shared `Tests`-environment chain: base settings, optional
+`appsettings.Tests.json` and local overrides, User Secrets, then environment variables.
 A missing test file is allowed when another provider supplies the required settings.
 A missing account or service is not an automatic skip for active
 integration cases. The sample and tests share their User Secrets store.
